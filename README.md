@@ -2,14 +2,14 @@
 [![Publish Docker image](https://github.com/moboi-gh/docker-qbittorrentvpn/actions/workflows/publish-image.yml/badge.svg)](https://github.com/moboi-gh/docker-qbittorrentvpn/actions/workflows/publish-image.yml)
 [![Container image](https://img.shields.io/badge/ghcr.io-docker--qbittorrentvpn-blue)](https://github.com/moboi-gh/docker-qbittorrentvpn/pkgs/container/docker-qbittorrentvpn)
 
-Docker container which runs [qBittorrent](https://github.com/qbittorrent/qBittorrent) 5.2.3 with libtorrent 1.2.20 while connecting to WireGuard or OpenVPN with an iptables killswitch to prevent IP leakage when the tunnel goes down. Images are available for `linux/amd64` and `linux/arm64`.
+Docker container which runs [qBittorrent](https://github.com/qbittorrent/qBittorrent) 5.3.1 with libtorrent 1.2.20 while connecting to WireGuard or OpenVPN with an iptables killswitch to prevent IP leakage when the tunnel goes down. Images are available for `linux/amd64` and `linux/arm64`.
 
 [preview]: https://raw.githubusercontent.com/DyonR/docker-templates/master/Screenshots/qbittorrentvpn/qbittorrentvpn-webui.png "qBittorrent WebUI"
 ![alt text][preview]
 
 # Docker Features
-* Base: Debian 13.6 slim
-* [qBittorrent](https://github.com/qbittorrent/qBittorrent) 5.2.3 compiled from a checksum-verified release archive
+* Base: Debian 13.8 slim
+* [qBittorrent](https://github.com/qbittorrent/qBittorrent) 5.3.1 compiled from a checksum-verified release archive
 * [libtorrent](https://github.com/arvidn/libtorrent) 1.2.20 compiled from source
 * Native `linux/amd64` and `linux/arm64` builds
 * Selectively enable or disable WireGuard or OpenVPN support
@@ -45,8 +45,8 @@ $ docker run  -d \
 | `ghcr.io/moboi-gh/docker-qbittorrentvpn:latest` | Latest successful build from `master`, for amd64 and arm64 |
 | `ghcr.io/moboi-gh/docker-qbittorrentvpn:sha-<full-commit-SHA>` | Build from a specific Git commit, for amd64 and arm64 |
 
-Use a commit tag or image digest to pin a deployment. The workflow does not
-publish version-only tags such as `5.2.3`.
+Use a commit tag or image digest to pin a deployment. The workflow publishes
+commit tags and `latest` only.
 
 To build and publish manually, first authenticate to `ghcr.io` with package
 write access, then run:
@@ -104,7 +104,7 @@ docker pull ghcr.io/moboi-gh/docker-qbittorrentvpn:latest
 |`HEALTH_CHECK_SILENT`| No |Set to `1` to supress the 'Network is up' message. Defaults to `1` if unset.|`HEALTH_CHECK_SILENT=1`|`1`|
 |`HEALTH_CHECK_AMOUNT`| No |The amount of pings that get send when checking for connection.|`HEALTH_CHECK_AMOUNT=10`|`1`|
 |`RESTART_CONTAINER`| No |Set to `no` to **disable** the automatic restart when the network is possibly down.|`RESTART_CONTAINER=yes`|`yes`|
-|`INSTALL_PYTHON3`| No |Set this to `yes` to let the container install Python3.|`INSTALL_PYTHON3=yes`|`no`|
+|`INSTALL_PYTHON3`| No |Set this to `yes` to install Python 3.13 for qBittorrent search plugins.|`INSTALL_PYTHON3=yes`|`no`|
 |`ADDITIONAL_PORTS`| No |Adding a comma delimited list of ports will allow these ports via the iptables script.|`ADDITIONAL_PORTS=1234,8112`||
 
 ## Volumes

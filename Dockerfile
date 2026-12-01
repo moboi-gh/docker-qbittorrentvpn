@@ -1,14 +1,15 @@
 # syntax=docker/dockerfile:1.7
 
-ARG DEBIAN_IMAGE=debian:13.6-slim@sha256:020c0d20b9880058cbe785a9db107156c3c75c2ac944a6aa7ab59f2add76a7bd
+ARG DEBIAN_IMAGE=debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+ARG QBITTORRENT_VERSION=5.3.1
 
 FROM ${DEBIAN_IMAGE} AS build
 
 ARG BUILD_JOBS=4
 ARG LIBTORRENT_VERSION=1.2.20
 ARG LIBTORRENT_SHA256=ccbf8e8c21dc81635de95166b498922b4725f9725a23b2cfe2a6b2fead6fb9fc
-ARG QBITTORRENT_VERSION=5.2.3
-ARG QBITTORRENT_SHA256=7573621859da7287ba708378ea9f5eb12f30962a1a7c28eba5f44ecf8c4c114c
+ARG QBITTORRENT_VERSION
+ARG QBITTORRENT_SHA256=426da2ff89f4e9642e5ed1f2ce2d3c6e14f85a663fa9ffbe79692aca0a5e978f
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 WORKDIR /build
@@ -69,7 +70,7 @@ RUN curl -fsSLo qbittorrent.tar.xz \
 
 FROM ${DEBIAN_IMAGE}
 
-ARG QBITTORRENT_VERSION=5.2.3
+ARG QBITTORRENT_VERSION
 
 LABEL org.opencontainers.image.title="qBittorrent VPN" \
       org.opencontainers.image.description="qBittorrent with OpenVPN, WireGuard, and an iptables killswitch" \
