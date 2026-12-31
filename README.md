@@ -2,14 +2,14 @@
 [![Publish Docker image](https://github.com/moboi-gh/docker-qbittorrentvpn/actions/workflows/publish-image.yml/badge.svg)](https://github.com/moboi-gh/docker-qbittorrentvpn/actions/workflows/publish-image.yml)
 [![Container image](https://img.shields.io/badge/ghcr.io-docker--qbittorrentvpn-blue)](https://github.com/moboi-gh/docker-qbittorrentvpn/pkgs/container/docker-qbittorrentvpn)
 
-Docker container which runs [qBittorrent](https://github.com/qbittorrent/qBittorrent) 5.3.1 with libtorrent 1.2.20 while connecting to WireGuard or OpenVPN with an iptables killswitch to prevent IP leakage when the tunnel goes down. Images are available for `linux/amd64` and `linux/arm64`.
+Docker container which runs [qBittorrent](https://github.com/qbittorrent/qBittorrent) 5.3.2 with libtorrent 1.2.20 while connecting to WireGuard or OpenVPN with an iptables killswitch to prevent IP leakage when the tunnel goes down. Images are available for `linux/amd64` and `linux/arm64`.
 
 [preview]: https://raw.githubusercontent.com/DyonR/docker-templates/master/Screenshots/qbittorrentvpn/qbittorrentvpn-webui.png "qBittorrent WebUI"
 ![alt text][preview]
 
 # Docker Features
 * Base: Debian 13.8 slim
-* [qBittorrent](https://github.com/qbittorrent/qBittorrent) 5.3.1 compiled from a checksum-verified release archive
+* [qBittorrent](https://github.com/qbittorrent/qBittorrent) 5.3.2 compiled from a checksum-verified release archive
 * [libtorrent](https://github.com/arvidn/libtorrent) 1.2.20 compiled from source
 * Native `linux/amd64` and `linux/arm64` builds
 * Selectively enable or disable WireGuard or OpenVPN support
